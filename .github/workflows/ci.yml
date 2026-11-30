@@ -46,7 +46,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        nextcloud: ['34.0.5', '35.0.2']
+        nextcloud: ['34.0.6', '35.0.3']
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -128,10 +128,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - nextcloud: 34.0.5
-            kalender: 6.6.5
-          - nextcloud: 35.0.2
-            kalender: 6.6.5
+          - nextcloud: 34.0.6
+            kalender: 6.7.0
+          - nextcloud: 35.0.3
+            kalender: 6.7.0
     env:
       NC_VERSION: ${{ matrix.nextcloud }}
       KALENDER_VERSION: ${{ matrix.kalender }}
@@ -173,7 +173,7 @@ jobs:
           docker exec calplan-nc cat /var/www/html/data/nextcloud.log | tail -50 || true
           docker logs calplan-nc | tail -50 || true
       - name: Paket bauen
-        if: matrix.nextcloud == '35.0.2'
+        if: matrix.nextcloud == '35.0.3'
         run: tools/paket.sh
 
   # Ein Pflicht-Check für alle Jobs. Wer einen Branch-Schutz einrichtet, verlangt nur „gate“;

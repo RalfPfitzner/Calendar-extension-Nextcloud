@@ -2,6 +2,9 @@
 
 ## [Unveröffentlicht]
 
+### Geändert
+- Tests und CI laufen mit Nextcloud 34.0.6 und 35.0.3 und der Kalender-App 6.7.0 statt 34.0.5/35.0.2 mit 6.6.5; das ist der Stand der Instanz seit dem Upgrade auf Nextcloud 35.0.3 (30.11.2026). Digests der Images und Prüfsummen in `tools/test-nextcloud.sh` und `tools/api-check.sh` hinterlegt. Keine Änderung an der App.
+
 ## [1.2.0] - 2026-11-17
 
 Wünsche aus dem Makerspace vom 16.11.2026: Uhrzeit im Planungsformular und Felder „Eingetragen von/am“.

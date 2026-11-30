@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Startet eine Test-Nextcloud in Docker mit dieser App (aus dem Arbeitsverzeichnis) und der Kalender-App.
 # Danach laufen die Browser-Tests mit `npm run test:ui`. Nur für Tests, nie gegen eine echte Instanz.
-# Aufruf: tools/test-nextcloud.sh          (Container „calplan-nc“ auf Port 8080, Nextcloud 35.0.2;
+# Aufruf: tools/test-nextcloud.sh          (Container „calplan-nc“ auf Port 8080, Nextcloud 35.0.3;
 #                                         andere mit NC_NAME und NC_PORT, z. B. für parallele Arbeitskopien)
-#         NC_VERSION=34.0.5 tools/test-nextcloud.sh   (andere Hauptversion)
+#         NC_VERSION=34.0.6 tools/test-nextcloud.sh   (andere Hauptversion)
 #         tools/test-nextcloud.sh --stopp  (Container entfernen)
 # Image und Kalender-App sind festgelegt (STANDARDS A2.10): das Image per Digest, die Kalender-App per SHA-256,
 # beide je Version in nc_digest und kalender_summe unten. Eine neue Version dort eintragen (Werte ermitteln mit
@@ -14,8 +14,8 @@ set -euo pipefail
 
 NAME=${NC_NAME:-calplan-nc}
 PORT=${NC_PORT:-8080}
-NC_VERSION=${NC_VERSION:-35.0.2}
-KALENDER_VERSION=${KALENDER_VERSION:-6.6.5}
+NC_VERSION=${NC_VERSION:-35.0.3}
+KALENDER_VERSION=${KALENDER_VERSION:-6.7.0}
 KALENDER_APP=https://github.com/nextcloud-releases/calendar/releases/download/v$KALENDER_VERSION/calendar-v$KALENDER_VERSION.tar.gz
 # Impersonate mit kaputtem Admin-Template (`<div id="impersonate"</div>`, in 5.0.0 für 34 und 6.0.0 für 35): Regression
 # dafür, dass die Einstellungsseite in einem eigenen Bereich steht und nicht von fremden Formularen verschluckt wird.
@@ -36,12 +36,14 @@ pruefsumme() {
 	if command -v sha256sum >/dev/null; then echo "$2  $1" | sha256sum -c --quiet -
 	else echo "$2  $1" | shasum -a 256 -c --quiet -; fi
 }
-# Digest des Images je Nextcloud-Version (Stand 02.11.2026, Version und Digest immer gemeinsam ändern).
+# Digest des Images je Nextcloud-Version (Stand 30.11.2026, Version und Digest immer gemeinsam ändern).
 # case statt assoziativer Arrays, damit das Skript auch mit Bash 3 (macOS) läuft.
 nc_digest() {
 	case $1 in
 		34.0.5) echo sha256:515c072ea1cf82ece3503f301fdf75dd5a7148abcc8fa10aaefd5ec56643b703 ;;
+		34.0.6) echo sha256:82f16a4729bf5246782960824d9a5a1d48d9aa0ad36beae2f42d3ad7c6843646 ;;
 		35.0.2) echo sha256:e0b1a2af52c82c07b7a0e8e59878bd8769e704447734d5d238a836982f51b9c8 ;;
+		35.0.3) echo sha256:f44180601f18e7664557232b4c5edb0eb4a82d649c05b93313f4e15909553d42 ;;
 	esac
 }
 # SHA-256 des Release-Pakets der Kalender-App je Version
@@ -50,6 +52,7 @@ kalender_summe() {
 		6.6.3) echo bda8f38c609b2182533887f67eacb543edf437066d0356912ac6324c94743080 ;;
 		6.6.4) echo 0557b6b5852a467cf3f746e59d56478d227f78bf7a66357b30dfc10cae4c7e3c ;;
 		6.6.5) echo e3afbc2a10db87920f5347279423422411010550a809b2902c0e8cf2f2492107 ;;
+		6.7.0) echo 3d8e24716320ece7a24c2966781f39c4b23617ee4423868ad2f113aacac80ace ;;
 	esac
 }
 # SHA-256 des Release-Pakets von Impersonate je Version
