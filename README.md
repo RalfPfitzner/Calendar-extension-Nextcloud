@@ -11,7 +11,7 @@ Nextcloud-App für Vereine, Werkstätten und andere Gruppen, die Veranstaltungen
 
 Umsetzung, Datenformat und offene Punkte: [`docs/KONZEPT.md`](docs/KONZEPT.md). Die Vorgeschichte (Anforderungen des ersten Nutzers, Stand 20.10.2026) liegt unverändert in [`docs/historie/info.md`](docs/historie/info.md).
 
-**Stand: Nextcloud 34 und 35.** Die CI testet jede Änderung in Test-Nextclouds 34.0.6 und 35.0.3, beide mit Kalender-App 6.7.0.
+**Stand: Nextcloud 34 und 35.** Die CI testet jede Änderung in Test-Nextclouds 34.0.6 und 35.0.3, beide mit Kalender-App 6.7.1.
 
 ## Installation
 

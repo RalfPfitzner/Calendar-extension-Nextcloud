@@ -15,7 +15,7 @@ set -euo pipefail
 NAME=${NC_NAME:-calplan-nc}
 PORT=${NC_PORT:-8080}
 NC_VERSION=${NC_VERSION:-35.0.3}
-KALENDER_VERSION=${KALENDER_VERSION:-6.7.0}
+KALENDER_VERSION=${KALENDER_VERSION:-6.7.1}
 KALENDER_APP=https://github.com/nextcloud-releases/calendar/releases/download/v$KALENDER_VERSION/calendar-v$KALENDER_VERSION.tar.gz
 # Impersonate mit kaputtem Admin-Template (`<div id="impersonate"</div>`, in 5.0.0 für 34 und 6.0.0 für 35): Regression
 # dafür, dass die Einstellungsseite in einem eigenen Bereich steht und nicht von fremden Formularen verschluckt wird.
@@ -53,6 +53,7 @@ kalender_summe() {
 		6.6.4) echo 0557b6b5852a467cf3f746e59d56478d227f78bf7a66357b30dfc10cae4c7e3c ;;
 		6.6.5) echo e3afbc2a10db87920f5347279423422411010550a809b2902c0e8cf2f2492107 ;;
 		6.7.0) echo 3d8e24716320ece7a24c2966781f39c4b23617ee4423868ad2f113aacac80ace ;;
+		6.7.1) echo 8fcbbf54ef7a7965e28f090bb2e3605f9f130e5714d1f15c3d85745ddda2fe3c ;;
 	esac
 }
 # SHA-256 des Release-Pakets von Impersonate je Version
