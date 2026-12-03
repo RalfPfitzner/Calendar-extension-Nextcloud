@@ -2,6 +2,13 @@
 
 ## [Unveröffentlicht]
 
+### Sicherheit
+- Oberfläche: `minimatch` 11.0.4 → 11.0.10 und `fast-xml-parser` 5.12.0 → 5.12.1 im eingebauten WebDAV-Client
+  (`@nextcloud/files` → `webdav`; Override in `package.json` auf `^11.0.8` angehoben). Behebt GHSA-cf2h-pxjq-68xw
+  (CVSS 4.0 8.7), GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 und GHSA-7cfw-w2rf-f3jc; alles DoS nur im Browser des
+  eigenen Nutzers, die App gibt dem Client keine fremden Muster oder XML-Daten zum Prüfen. Die Dependabot-Updates dafür
+  schlugen am 01.12.2026 wegen des Overrides fehl. Keine Änderung am PHP-Code.
+
 ### Geändert
 - Tests und CI laufen mit Nextcloud 34.0.6 und 35.0.3 und der Kalender-App 6.7.1 statt 34.0.5/35.0.2 mit 6.6.5; das ist der Stand der Instanz seit dem Upgrade auf Nextcloud 35.0.3 (30.11.2026), Kalender 6.7.1 bietet sie seit 01.12.2026 an (laut Commits nur Korrekturen an Editor, Erinnerungen und Buchungen, weiter für Nextcloud 34 bis 35). Digests der Images und Prüfsummen in `tools/test-nextcloud.sh` und `tools/api-check.sh` hinterlegt. Keine Änderung an der App.
 - Werkzeuge: `nextcloud/ocp` 35.0.3, PHPStan 2.3.6, `playwright-core` 1.65.1, Sass 1.108.2 (Dependabot #35, #40).
