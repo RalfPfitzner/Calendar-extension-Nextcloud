@@ -2,12 +2,22 @@
 
 const SCHLUESSEL = ['kalender', 'termin', 'von', 'bis', 'suche', 'seite', 'pro_seite']
 
+/**
+ * Heutiges Datum (Ortszeit des Browsers) als JJJJ-MM-TT. Vorgabe für „Von“: Die Liste zeigt ohne Angabe keine
+ * vergangenen Termine (Wunsch vom 02.12.2026). Ein Datum in der Adresse hat Vorrang (Neuladen, Zurück-Taste).
+ */
+export function heute() {
+	const jetzt = new Date()
+	return `${jetzt.getFullYear()}-${String(jetzt.getMonth() + 1).padStart(2, '0')}-${String(jetzt.getDate()).padStart(2, '0')}`
+}
+
 export function adresseLesen() {
 	const parameter = new URLSearchParams(window.location.search)
 	const zustand = {}
 	for (const schluessel of SCHLUESSEL) {
 		zustand[schluessel] = parameter.get(schluessel) ?? ''
 	}
+	zustand.von ||= heute()
 	zustand.seite = Number.parseInt(zustand.seite, 10) || 1
 	zustand.pro_seite = [25, 50, 100].includes(Number(zustand.pro_seite)) ? Number(zustand.pro_seite) : 25
 	return zustand
@@ -18,8 +28,9 @@ export function adresseFuer(zustand) {
 	const parameter = new URLSearchParams()
 	for (const schluessel of SCHLUESSEL) {
 		const wert = zustand[schluessel]
-		// Vorgaben weglassen, damit die Adresse kurz bleibt.
-		if (wert === '' || wert === null || wert === undefined
+		// Vorgaben weglassen, damit die Adresse kurz bleibt. „Von“ = heute bleibt weg, damit ein Lesezeichen
+		// morgen wieder ab dem Tag zeigt, statt auf dem Datum von heute stehenzubleiben.
+		if (wert === '' || wert === null || wert === undefined || (schluessel === 'von' && wert === heute())
 			|| (schluessel === 'seite' && wert === 1) || (schluessel === 'pro_seite' && wert === 25)) {
 			continue
 		}

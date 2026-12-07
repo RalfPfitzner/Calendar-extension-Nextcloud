@@ -10,6 +10,7 @@
   schlugen am 01.12.2026 wegen des Overrides fehl. Keine Änderung am PHP-Code.
 
 ### Geändert
+- **Terminliste ab heute:** „Von“ ist mit dem heutigen Datum vorbelegt, beim Öffnen erscheinen keine vergangenen Termine mehr (bisher ab 30 Tagen vor heute; Wunsch vom 02.12.2026). Ein Datum in der Adresse hat Vorrang, auch nach Neuladen und Zurück-Taste; ein geleertes Feld springt auf heute. Die API nimmt ohne `von` ebenfalls heute.
 - Tests und CI laufen mit Nextcloud 34.0.6 und 35.0.3 und der Kalender-App 6.7.1 statt 34.0.5/35.0.2 mit 6.6.5; das ist der Stand der Instanz seit dem Upgrade auf Nextcloud 35.0.3 (30.11.2026), Kalender 6.7.1 bietet sie seit 01.12.2026 an (laut Commits nur Korrekturen an Editor, Erinnerungen und Buchungen, weiter für Nextcloud 34 bis 35). Digests der Images und Prüfsummen in `tools/test-nextcloud.sh` und `tools/api-check.sh` hinterlegt. Keine Änderung an der App.
 - Werkzeuge: `nextcloud/ocp` 35.0.3, PHPStan 2.3.6, `playwright-core` 1.65.1, Sass 1.108.2 (Dependabot #35, #40).
 

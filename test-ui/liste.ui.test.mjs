@@ -134,6 +134,43 @@ for (const breite of [1280, 1024, 860, 600, 320]) {
 	})
 }
 
+test('„Von“ ist mit heute vorbelegt, vergangene Termine fehlen; ein Datum in der Adresse hat Vorrang (Wunsch vom 02.12.2026)', async () => {
+	await terminAnlegen('UI-vergangen', -5, 'UI-Vergangener Termin', 'Vereinsheim')
+	try {
+		const jetzt = new Date()
+		const heute = `${jetzt.getFullYear()}-${String(jetzt.getMonth() + 1).padStart(2, '0')}-${String(jetzt.getDate()).padStart(2, '0')}`
+		const vonFeld = seite.getByLabel('Von', { exact: true })
+		await listeOeffnen()
+		assert.equal(await vonFeld.inputValue(), heute)
+		assert.equal(new URL(seite.url()).searchParams.get('von'), null, 'heute gehört nicht in die Adresse (Lesezeichen)')
+		assert.equal(await seite.locator('tbody').getByText('UI-Vergangener Termin').count(), 0)
+
+		// Früheres Datum gewählt: steht in der Adresse und bleibt nach Neuladen und Zurück-Taste.
+		const frueher = new Date(Date.now() - 10 * 86400000).toISOString().slice(0, 10)
+		await vonFeld.fill(frueher)
+		await seite.waitForURL(new RegExp(`von=${frueher}`))
+		await seite.locator('tbody').getByText('UI-Vergangener Termin').waitFor()
+		await seite.reload()
+		await seite.locator('tbody').getByText('UI-Vergangener Termin').waitFor()
+		assert.equal(await vonFeld.inputValue(), frueher)
+		await seite.locator('tbody').getByRole('link', { name: 'Lötworkshop Grundschule' }).click()
+		await seite.getByRole('heading', { name: /Planung: Lötworkshop/ }).waitFor()
+		await seite.goBack()
+		await seite.locator('tbody').getByText('UI-Vergangener Termin').waitFor()
+		assert.equal(await vonFeld.inputValue(), frueher)
+
+		// Geleertes Feld springt auf heute zurück.
+		await vonFeld.fill('')
+		await seite.waitForFunction(() => !new URL(location.href).searchParams.has('von'))
+		assert.equal(await vonFeld.inputValue(), heute)
+		await seite.locator('tbody').getByText('UI-Vergangener Termin').waitFor({ state: 'detached' })
+		await ohneNull()
+	} finally {
+		await terminLoeschen('UI-vergangen')
+	}
+	assert.deepEqual(fehler, [])
+})
+
 test('P-KAL-03, Q-KAL-08: schnelles Tippen schickt nur eine Anfrage, das Leerzeichen am Ende bleibt im Feld', async () => {
 	await listeOeffnen()
 	const anfragen = []

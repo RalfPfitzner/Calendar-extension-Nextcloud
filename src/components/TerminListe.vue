@@ -13,7 +13,7 @@
 			</label>
 			<label>
 				Von
-				<input type="date" :value="zustand.von" @change="aendern({ von: $event.target.value, seite: 1 })">
+				<input type="date" :value="zustand.von" @change="aendern({ von: $event.target.value || heute(), seite: 1 })">
 			</label>
 			<label>
 				Bis
@@ -24,8 +24,8 @@
 				<input ref="suchfeld" v-model="suche" type="search" placeholder="Titel, Ort, Planungsfelder …">
 			</label>
 		</div>
-		<p v-if="!zustand.von && !zustand.bis" class="liste__hinweis">
-			Ohne Angabe: Termine ab 30 Tagen vor heute bis ein Jahr im Voraus.
+		<p v-if="!zustand.bis" class="liste__hinweis">
+			Ohne „Bis“: Termine bis gut ein Jahr nach „Von“.
 		</p>
 
 		<NcNoteCard v-if="fehler" type="error">
@@ -130,7 +130,7 @@ import NcLoadingIcon from '@nextcloud/vue/components/NcLoadingIcon'
 import NcNoteCard from '@nextcloud/vue/components/NcNoteCard'
 import Seiten from './Seiten.vue'
 import { fehlertext, termineLaden } from '../api.js'
-import { adresseFuer } from '../adresse.js'
+import { adresseFuer, heute } from '../adresse.js'
 import { anzeigeWert, listenFelder } from '../felder.js'
 import { zeitraumText } from '../datum.js'
 

@@ -481,7 +481,7 @@ class KalenderService {
 	public static function zeitraum(?string $von, ?string $bis): array {
 		// Tagesgrenzen in deutscher Zeit; die App ist bisher einsprachig deutsch (siehe docs/KONZEPT.md, „Offen“).
 		$zone = new DateTimeZone(self::ZONE);
-		$start = self::datum($von) ?? new DateTimeImmutable('today -30 days', $zone);
+		$start = self::datum($von) ?? new DateTimeImmutable('today', $zone);
 		// „bis“ zählt mit: der Zeitraum endet am Ende dieses Tages.
 		$ende = self::datum($bis)?->modify('+1 day') ?? $start->modify('+13 months');
 		if ($ende <= $start) {

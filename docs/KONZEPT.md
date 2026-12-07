@@ -5,7 +5,7 @@ Ausgangspunkt war der Planungs-Chat vom 20.10.2026 für den ersten Nutzer ([`his
 ## 1. Ablauf für die Nutzer
 
 1. Termin wie gewohnt in der Kalender-App im Planungskalender anlegen (Datum, Uhrzeit, Titel).
-2. In Nextcloud oben auf **Kalender-Planung** gehen. Die Liste zeigt die Termine des Kalenders (Standard: ab 30 Tagen vor heute bis ein Jahr im Voraus), mit Spalte „Planung: erfasst/offen“.
+2. In Nextcloud oben auf **Kalender-Planung** gehen. Die Liste zeigt die Termine des Kalenders (Standard: ab heute bis gut ein Jahr im Voraus, ohne vergangene Termine; Wunsch vom 02.12.2026. „Von“ ist mit dem heutigen Datum vorbelegt, ein Datum in der Adresse hat Vorrang), mit Spalte „Planung: erfasst/offen“.
 3. Termin anklicken, das Planungsformular ausfüllen, **Speichern**.
 4. Beim Speichern trägt die App in die Terminbeschreibung die Zeile `Planung öffnen: <Link>` ein (Text einstellbar). In der Kalender-App ist der Link anklickbar und führt direkt zum Formular.
 
