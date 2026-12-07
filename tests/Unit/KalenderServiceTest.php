@@ -106,8 +106,11 @@ class KalenderServiceTest extends TestCase {
 		[$von, $bis] = KalenderService::zeitraum(null, null);
 		$this->assertEquals(new \DateTimeImmutable('today', $zone), $von);
 		$this->assertEquals($von->modify('+13 months'), $bis);
-		[$von] = KalenderService::zeitraum('', '2099-01-01');
+		// Nur „Bis“ angegeben: „Von“ ist trotzdem heute.
+		$inEinemMonat = new \DateTimeImmutable('today +30 days', $zone);
+		[$von, $bis] = KalenderService::zeitraum('', $inEinemMonat->format('Y-m-d'));
 		$this->assertEquals(new \DateTimeImmutable('today', $zone), $von);
+		$this->assertEquals($inEinemMonat->modify('+1 day'), $bis);
 	}
 
 	public function testDefekterTerminLaesstDieListeNichtScheitern(): void {
