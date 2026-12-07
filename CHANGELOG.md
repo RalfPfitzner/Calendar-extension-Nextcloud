@@ -2,6 +2,20 @@
 
 ## [Unveröffentlicht]
 
+## [1.3.0] - 2026-12-07
+
+Die Terminliste beginnt beim Öffnen mit dem heutigen Tag (Wunsch vom 02.12.2026), dazu Sicherheits-Updates der Oberfläche.
+
+### Hinweise zum Update
+- Ordner `calendar_planning` durch das Paket `calendar_planning-1.3.0.tar.gz` ersetzen, dann `occ upgrade`. Einstellungen und Planungsdaten bleiben. Herkunft prüfen mit `gh attestation verify calendar_planning-1.3.0.tar.gz --repo RalfPfitzner/Calendar-extension-Nextcloud`.
+- Unterstützt weiter Nextcloud 34 und 35. Keine neuen Einstellungen.
+- Gespeicherte Lesezeichen ohne Datum zeigen jetzt Termine ab heute statt ab 30 Tagen vor heute; wer vergangene Termine sehen will, wählt „Von“ früher.
+
+### Geändert
+- **Terminliste ab heute:** „Von“ ist mit dem heutigen Datum vorbelegt, beim Öffnen erscheinen keine vergangenen Termine mehr (bisher ab 30 Tagen vor heute; Wunsch vom 02.12.2026). Ein Datum in der Adresse hat Vorrang, auch nach Neuladen und Zurück-Taste; ein geleertes Feld springt auf heute. Die API nimmt ohne `von` ebenfalls heute.
+- Tests und CI laufen mit Nextcloud 34.0.6 und 35.0.3 und der Kalender-App 6.7.1 statt 34.0.5/35.0.2 mit 6.6.5; das ist der Stand der Instanz seit dem Upgrade auf Nextcloud 35.0.3 (30.11.2026), Kalender 6.7.1 bietet sie seit 01.12.2026 an (laut Commits nur Korrekturen an Editor, Erinnerungen und Buchungen, weiter für Nextcloud 34 bis 35). Digests der Images und Prüfsummen in `tools/test-nextcloud.sh` und `tools/api-check.sh` hinterlegt. Keine Änderung an der App.
+- Werkzeuge: `nextcloud/ocp` 35.0.3, PHPStan 2.3.6, `playwright-core` 1.65.1, Sass 1.108.2 (Dependabot #35, #40).
+
 ### Sicherheit
 - Oberfläche: `dompurify` 3.4.17 → 3.5.1 (über `@nextcloud/vue`, Dependabot #46). Behebt GHSA-qm7q-q8h9-jg8q und
   GHSA-hrxw-jjj6-2g2j (Umgehung von `SAFE_FOR_TEMPLATES`, „high“). Keine Änderung am PHP-Code.
@@ -10,11 +24,6 @@
   (CVSS 4.0 8.7), GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75 und GHSA-7cfw-w2rf-f3jc; alles DoS nur im Browser des
   eigenen Nutzers, die App gibt dem Client keine fremden Muster oder XML-Daten zum Prüfen. Die Dependabot-Updates dafür
   schlugen am 01.12.2026 wegen des Overrides fehl. Keine Änderung am PHP-Code.
-
-### Geändert
-- **Terminliste ab heute:** „Von“ ist mit dem heutigen Datum vorbelegt, beim Öffnen erscheinen keine vergangenen Termine mehr (bisher ab 30 Tagen vor heute; Wunsch vom 02.12.2026). Ein Datum in der Adresse hat Vorrang, auch nach Neuladen und Zurück-Taste; ein geleertes Feld springt auf heute. Die API nimmt ohne `von` ebenfalls heute.
-- Tests und CI laufen mit Nextcloud 34.0.6 und 35.0.3 und der Kalender-App 6.7.1 statt 34.0.5/35.0.2 mit 6.6.5; das ist der Stand der Instanz seit dem Upgrade auf Nextcloud 35.0.3 (30.11.2026), Kalender 6.7.1 bietet sie seit 01.12.2026 an (laut Commits nur Korrekturen an Editor, Erinnerungen und Buchungen, weiter für Nextcloud 34 bis 35). Digests der Images und Prüfsummen in `tools/test-nextcloud.sh` und `tools/api-check.sh` hinterlegt. Keine Änderung an der App.
-- Werkzeuge: `nextcloud/ocp` 35.0.3, PHPStan 2.3.6, `playwright-core` 1.65.1, Sass 1.108.2 (Dependabot #35, #40).
 
 ## [1.2.0] - 2026-11-17
 
