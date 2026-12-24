@@ -2,6 +2,12 @@
 
 ## [Unveröffentlicht]
 
+### Sicherheit
+- Oberfläche: `axios` 1.20.0 → 1.23.0 (über `@nextcloud/axios`) und `semver` 7.8.5 → 7.8.6 (über
+  `@nextcloud/vue` → `@nextcloud/event-bus`). Behebt GHSA-6746-99mh-37fc („high“), GHSA-26pv-57r2-4g6r („medium“) und
+  GHSA-rfgr-cjwv-66j6 (ReDoS, „moderate“). Das Dependabot-Update für `axios` allein scheiterte am 24.12.2026 an der
+  `semver`-Meldung in `npm audit`. Keine Änderung am PHP-Code.
+
 ## [1.3.0] - 2026-12-07
 
 Die Terminliste beginnt beim Öffnen mit dem heutigen Tag (Wunsch vom 02.12.2026), dazu Sicherheits-Updates der Oberfläche.
